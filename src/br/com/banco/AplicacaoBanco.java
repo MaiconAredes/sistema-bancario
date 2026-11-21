@@ -1,3 +1,4 @@
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,11 +15,10 @@ public class AplicacaoBanco {
     public static void main(String[] args) {
         new AplicacaoBanco().executar();
     }
-  
+
     private void executar() {
         int opcao = -1;
         while (opcao != 0) {
-
             exibirMenu();
             opcao = lerInteiro("Escolha uma opção: ");
             System.out.println();
@@ -29,7 +29,7 @@ public class AplicacaoBanco {
                 case 4 -> consultarConta();
                 case 5 -> depositar();
                 case 6 -> sacar();
-            //    case 7 -> transferirPeloMenu();
+                case 7 -> transferirPeloMenu();
                 case 0 -> System.out.println("Encerrando o sistema.");
                 default -> System.out.println("Opção inválida.");
             }
@@ -113,7 +113,18 @@ public class AplicacaoBanco {
         } else {
             System.out.println("Saque não realizado. Valor inválido ou saldo insuficiente.");
         }
-    }    
+    }
+
+    private void transferirPeloMenu() {
+        int origem = lerInteiro("Conta de origem: ");
+        int destino = lerInteiro("Conta de destino: ");
+        BigDecimal valor = lerValor("Valor: ");
+        if (transferir(origem, destino, valor)) {
+            System.out.println("Transferência realizada.");
+        } else {
+            System.out.println("Transferência não realizada.");
+        }
+    }
 
     private Cliente buscarCliente(int id) {
         for (Cliente cliente : clientes) {
