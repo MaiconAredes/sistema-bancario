@@ -11,4 +11,19 @@ public class Cliente {
         this.cpf = cpf;
     }
 
+        public int getId() {
+        return id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public String getCpf() {
+        return cpf;
+    }
+
+    public String descrever() {
+        return "Cliente " + id + " - " + nome + " - CPF " + cpf;
+        
 }
