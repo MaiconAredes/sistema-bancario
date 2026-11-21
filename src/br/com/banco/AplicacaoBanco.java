@@ -14,12 +14,11 @@ public class AplicacaoBanco {
     public static void main(String[] args) {
         new AplicacaoBanco().executar();
     }
-
-
-    
+  
     private void executar() {
         int opcao = -1;
         while (opcao != 0) {
+
             exibirMenu();
             opcao = lerInteiro("Escolha uma opção: ");
             System.out.println();
@@ -30,7 +29,7 @@ public class AplicacaoBanco {
                 case 4 -> consultarConta();
                 case 5 -> depositar();
                 case 6 -> sacar();
-                case 7 -> transferirPeloMenu();
+            //    case 7 -> transferirPeloMenu();
                 case 0 -> System.out.println("Encerrando o sistema.");
                 default -> System.out.println("Opção inválida.");
             }
