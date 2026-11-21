@@ -26,4 +26,6 @@ public class Cliente {
     public String descrever() {
         return "Cliente " + id + " - " + nome + " - CPF " + cpf;
         
+    }
+
 }
